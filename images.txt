@@ -1,2 +1,2 @@
 nginx:1.30.9
-----platform=linux/arm/v5 nginx:1.30.9
+--platform=linux/arm/v5 nginx:1.30.9
