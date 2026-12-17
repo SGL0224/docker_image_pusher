@@ -39,6 +39,19 @@ jobs:
         # remove-codeql: 'true'
         build-mount-path: '/var/lib/docker/'
 
+    # GitHub 新版运行器的 Docker 默认启用 containerd 镜像存储，镜像层会解压到根分区的 /var/lib/containerd，
+    # 而上面腾出的大磁盘挂在 /var/lib/docker，稍大的镜像就会因根分区 no space left on device 失败。
+    # 关闭 containerd 存储，让镜像存回 /var/lib/docker（需配合下面的 Restart docker 生效）
+    - name: Disable containerd image store
+      run: |
+        if [ -f /etc/docker/daemon.json ]; then
+          jq '.features = ((.features // {}) + {"containerd-snapshotter": false})' /etc/docker/daemon.json > /tmp/daemon.json
+        else
+          echo '{"features":{"containerd-snapshotter":false}}' > /tmp/daemon.json
+        fi
+        sudo mv /tmp/daemon.json /etc/docker/daemon.json
+        cat /etc/docker/daemon.json
+
     - name: Restart docker
       run: sudo service docker restart
 
