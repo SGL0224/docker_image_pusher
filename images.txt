@@ -1,1 +1,4 @@
 onlyoffice/documentserver:9.3.0.1
+onlyoffice/documentserver:9.4.0
+--platform=linux/arm64 onlyoffice/documentserver:9.4.0.1
+--platform=linux/arm64 onlyoffice/documentserver:10.0.0.1
