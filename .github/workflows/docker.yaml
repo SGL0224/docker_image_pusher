@@ -52,8 +52,8 @@ jobs:
     - name: Checkout Code
       uses: actions/checkout@v4
 
-    - name: Docker Setup Buildx
-      uses: docker/setup-buildx-action@v3
+    # 本流程只做 pull/tag/push，不需要 buildx
+    # docker/setup-buildx-action 在 maximize-build-space 之后会因根分区空间不足(no space left on device)而失败，故不使用
 
     - name: Build and push image Aliyun
       run: |
