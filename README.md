@@ -63,18 +63,16 @@ alpine 即 阿里云中显示的镜像名<br>
 需要在images.txt中用 --platform=xxxxx手动指定镜像架构
 指定后的架构会作为后缀拼到版本号后面，例如 `nginx:1.25.3-arm64`（linux/arm/v5 则为 `nginx:1.25.3-arm_v5`），没有版本号时按 latest 处理
 amd64 镜像不需要指定架构，直接写镜像名即可
-标签规则统一为：`[版本号][-架构][-变体后缀]`，例如 `documentserver:9.3.0.1`（amd64 原版）、`documentserver:9.3.0.1-arm64`（arm64 原版）、`documentserver:9.3.0.1-nobranding`（amd64 去品牌版）
+标签规则统一为：`[版本号][-架构][-变体后缀]`，例如 `onlyoffice_documentserver:9.3.0.1`（amd64 原版）、`onlyoffice_documentserver:9.3.0.1-arm64`（arm64 原版）、`onlyoffice_documentserver:9.3.0.1-nobranding`（amd64 去品牌版）
 ![](doc/多架构.png)（截图来自上游，示意的是旧的前缀写法）
 
-### 镜像重名
-程序自动判断是否存在名称相同, 但是属于不同命名空间的情况。
-如果存在，会把命名空间作为前缀加在镜像名称前。
-例如:
+### 镜像命名
+镜像名中的 `/` 会转换成 `_` 作为阿里云仓库名，上游的命名空间会保留下来：
 ```
-xhofe/alist
-xiaoyaliu/alist
+onlyoffice/documentserver:9.3.0.1  ->  onlyoffice_documentserver:9.3.0.1
+kasmweb/nginx:1.25.3               ->  kasmweb_nginx:1.25.3
+nginx:1.25.3                       ->  nginx:1.25.3（没有 `/` 的镜像名不变）
 ```
-![](doc/镜像重名.png)
 
 ### 定时执行
 修改/.github/workflows/docker.yaml文件
